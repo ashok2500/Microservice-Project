@@ -1,0 +1,92 @@
+[
+  {
+    "id": "ord_1001",
+    "userId": "usr_cust_01",
+    "customerName": "Sarah Johnson",
+    "customerEmail": "sarah@example.com",
+    "customerPhone": "+1 (555) 123-4567",
+    "shippingAddress": {
+      "street": "742 Evergreen Terrace",
+      "city": "Springfield",
+      "state": "Oregon",
+      "pincode": "97477"
+    },
+    "paymentMethod": "Mock Online Payment (UPI / Card)",
+    "paymentStatus": "Paid",
+    "orderStatus": "Delivered",
+    "subtotal": 399.98,
+    "discount": 20,
+    "deliveryCharge": 0,
+    "totalAmount": 379.98,
+    "createdAt": "2025-01-15T14:20:00.000Z",
+    "updatedAt": "2025-01-18T16:00:00.000Z"
+  },
+  {
+    "id": "ord_1002",
+    "userId": "usr_cust_02",
+    "customerName": "Michael Chang",
+    "customerEmail": "michael@example.com",
+    "customerPhone": "+1 (555) 234-5678",
+    "shippingAddress": {
+      "street": "120 Broadway Ave, Suite 400",
+      "city": "New York",
+      "state": "New York",
+      "pincode": "10005"
+    },
+    "paymentMethod": "Cash on Delivery",
+    "paymentStatus": "Pending",
+    "orderStatus": "Shipped",
+    "subtotal": 149.99,
+    "discount": 0,
+    "deliveryCharge": 15,
+    "totalAmount": 164.99,
+    "createdAt": "2025-01-22T09:30:00.000Z",
+    "updatedAt": "2025-01-23T11:00:00.000Z"
+  },
+  {
+    "id": "ord_1003",
+    "userId": "usr_cust_03",
+    "customerName": "Emma Watson",
+    "customerEmail": "emma@example.com",
+    "customerPhone": "+1 (555) 345-6789",
+    "shippingAddress": {
+      "street": "55 Ocean Boulevard",
+      "city": "Santa Monica",
+      "state": "California",
+      "pincode": "90401"
+    },
+    "paymentMethod": "Mock Online Payment (UPI / Card)",
+    "paymentStatus": "Paid",
+    "orderStatus": "Confirmed",
+    "subtotal": 89.99,
+    "discount": 10,
+    "deliveryCharge": 5,
+    "totalAmount": 84.99,
+    "createdAt": "2025-01-25T17:45:00.000Z",
+    "updatedAt": "2025-01-25T18:00:00.000Z"
+  },
+  {
+    "id": "ORD-352463-9213",
+    "userId": "usr_cust_01",
+    "customerName": "Sarah Johnson",
+    "customerEmail": "sarah@example.com",
+    "customerPhone": "+1 (555) 123-4567",
+    "shippingAddress": {
+      "fullName": "Sarah Johnson",
+      "phone": "+1 (555) 123-4567",
+      "street": "742 Evergreen Terrace",
+      "city": "Springfield",
+      "state": "Oregon",
+      "pincode": "97477"
+    },
+    "paymentMethod": "Mock Online Payment (UPI / Card)",
+    "paymentStatus": "Paid",
+    "orderStatus": "Confirmed",
+    "subtotal": 1399.99,
+    "discount": 140,
+    "deliveryCharge": 0,
+    "totalAmount": 1259.99,
+    "createdAt": "2026-08-28T04:29:12.465Z",
+    "updatedAt": "2026-08-28T04:29:12.465Z"
+  }
+]

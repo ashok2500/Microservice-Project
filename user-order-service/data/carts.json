@@ -1,0 +1,16 @@
+[
+  {
+    "id": "c620a5dd-259d-457f-ac6a-1fa634a108f8",
+    "userId": "usr_cust_01",
+    "items": [],
+    "createdAt": "2026-08-28T04:28:08.301Z",
+    "updatedAt": "2026-08-28T04:29:12.881Z"
+  },
+  {
+    "id": "e2a43ba5-0e10-4066-863d-800fb527ca92",
+    "userId": "b9b32b15-be9d-4697-82a0-ed663f686fe7",
+    "items": [],
+    "createdAt": "2026-08-28T04:31:48.150Z",
+    "updatedAt": "2026-08-28T04:31:48.150Z"
+  }
+]

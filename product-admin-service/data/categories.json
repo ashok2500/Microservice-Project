@@ -1,0 +1,65 @@
+[
+  {
+    "id": "cat_electronics",
+    "name": "Electronics & Gadgets",
+    "slug": "electronics",
+    "description": "High performance laptops, smartphones, noise-cancelling audio & smart tech.",
+    "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=800&auto=format&fit=crop&q=80",
+    "createdAt": "2025-01-01T00:00:00.000Z",
+    "updatedAt": "2025-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "cat_fashion",
+    "name": "Fashion & Apparel",
+    "slug": "fashion",
+    "description": "Premium everyday streetwear, denim jackets, tees & modern minimalist apparel.",
+    "image": "https://images.unsplash.com/photo-1489987707025-afc232f7ea0f?w=800&auto=format&fit=crop&q=80",
+    "createdAt": "2025-01-01T00:00:00.000Z",
+    "updatedAt": "2025-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "cat_footwear",
+    "name": "Footwear & Sneakers",
+    "slug": "footwear",
+    "description": "Performance running shoes, lifestyle sneakers and outdoor footwear.",
+    "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=800&auto=format&fit=crop&q=80",
+    "createdAt": "2025-01-01T00:00:00.000Z",
+    "updatedAt": "2025-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "cat_home",
+    "name": "Home & Kitchen",
+    "slug": "home-kitchen",
+    "description": "Aesthetic home decor, smart kitchen appliances, barista-grade coffee makers.",
+    "image": "https://images.unsplash.com/photo-1513694203232-719a280e022f?w=800&auto=format&fit=crop&q=80",
+    "createdAt": "2025-01-01T00:00:00.000Z",
+    "updatedAt": "2025-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "cat_beauty",
+    "name": "Beauty & Skincare",
+    "slug": "beauty-skincare",
+    "description": "Dermatologist-formulated serums, organic skincare, grooming & luxury fragrances.",
+    "image": "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=800&auto=format&fit=crop&q=80",
+    "createdAt": "2025-01-01T00:00:00.000Z",
+    "updatedAt": "2025-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "cat_sports",
+    "name": "Sports & Outdoors",
+    "slug": "sports-outdoors",
+    "description": "Pro workout gear, ergonomic yoga accessories, smart fitness trackers & hydration.",
+    "image": "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=800&auto=format&fit=crop&q=80",
+    "createdAt": "2025-01-01T00:00:00.000Z",
+    "updatedAt": "2025-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "cat_accessories",
+    "name": "Watches & Accessories",
+    "slug": "watches-accessories",
+    "description": "Precision luxury watches, polarized sunglasses, leather wallets & bags.",
+    "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=800&auto=format&fit=crop&q=80",
+    "createdAt": "2025-01-01T00:00:00.000Z",
+    "updatedAt": "2025-01-01T00:00:00.000Z"
+  }
+]

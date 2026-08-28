@@ -1,0 +1,72 @@
+[
+  {
+    "id": "usr_admin_01",
+    "name": "Alex Rivera (Admin)",
+    "email": "admin@shopvibe.com",
+    "passwordHash": "$2a$10$bT0C2.Ufi9FP7UtUTNBaReCtFh2t0hvM3adowkmdYS80GiShUA0xO",
+    "phone": "+1 (555) 019-2834",
+    "role": "ADMIN",
+    "createdAt": "2025-01-01T10:00:00.000Z",
+    "updatedAt": "2025-01-01T10:00:00.000Z"
+  },
+  {
+    "id": "usr_cust_01",
+    "name": "Sarah Johnson",
+    "email": "sarah@example.com",
+    "passwordHash": "$2a$10$bT0C2.Ufi9FP7UtUTNBaRelLMsyzJ/6GKSbL6oRFrzlUGt/mfGkiG",
+    "phone": "+1 (555) 123-4567",
+    "role": "CUSTOMER",
+    "createdAt": "2025-01-05T12:30:00.000Z",
+    "updatedAt": "2025-01-05T12:30:00.000Z"
+  },
+  {
+    "id": "usr_cust_02",
+    "name": "Michael Chang",
+    "email": "michael@example.com",
+    "passwordHash": "$2a$10$bT0C2.Ufi9FP7UtUTNBaRelLMsyzJ/6GKSbL6oRFrzlUGt/mfGkiG",
+    "phone": "+1 (555) 234-5678",
+    "role": "CUSTOMER",
+    "createdAt": "2025-01-08T14:15:00.000Z",
+    "updatedAt": "2025-01-08T14:15:00.000Z"
+  },
+  {
+    "id": "usr_cust_03",
+    "name": "Emma Watson",
+    "email": "emma@example.com",
+    "passwordHash": "$2a$10$bT0C2.Ufi9FP7UtUTNBaRelLMsyzJ/6GKSbL6oRFrzlUGt/mfGkiG",
+    "phone": "+1 (555) 345-6789",
+    "role": "CUSTOMER",
+    "createdAt": "2025-01-12T09:45:00.000Z",
+    "updatedAt": "2025-01-12T09:45:00.000Z"
+  },
+  {
+    "id": "usr_cust_04",
+    "name": "David Miller",
+    "email": "david@example.com",
+    "passwordHash": "$2a$10$bT0C2.Ufi9FP7UtUTNBaRelLMsyzJ/6GKSbL6oRFrzlUGt/mfGkiG",
+    "phone": "+1 (555) 456-7890",
+    "role": "CUSTOMER",
+    "createdAt": "2025-01-15T16:20:00.000Z",
+    "updatedAt": "2025-01-15T16:20:00.000Z"
+  },
+  {
+    "id": "usr_cust_05",
+    "name": "Olivia Martinez",
+    "email": "olivia@example.com",
+    "passwordHash": "$2a$10$bT0C2.Ufi9FP7UtUTNBaRelLMsyzJ/6GKSbL6oRFrzlUGt/mfGkiG",
+    "phone": "+1 (555) 567-8901",
+    "role": "CUSTOMER",
+    "createdAt": "2025-01-20T11:10:00.000Z",
+    "updatedAt": "2025-01-20T11:10:00.000Z"
+  },
+  {
+    "id": "b9b32b15-be9d-4697-82a0-ed663f686fe7",
+    "name": "Ashok",
+    "email": "ashok202027@gmail.com",
+    "passwordHash": "$2a$10$hhWXCfl9uHzg6OePZJkcYeTYcb2eVVuF1FuNHpZMjeRQBPQNyGGUu",
+    "phone": "9042312500",
+    "role": "CUSTOMER",
+    "createdAt": "2026-08-28T04:31:48.056Z",
+    "updatedAt": "2026-08-28T04:31:48.056Z"
+  }
+]

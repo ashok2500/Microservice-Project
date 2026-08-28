@@ -1,0 +1,41 @@
+[
+  {
+    "id": "addr_01",
+    "userId": "usr_cust_01",
+    "fullName": "Sarah Johnson",
+    "phone": "+1 (555) 123-4567",
+    "street": "742 Evergreen Terrace",
+    "city": "Springfield",
+    "state": "Oregon",
+    "pincode": "97477",
+    "isDefault": true,
+    "createdAt": "2025-01-05T12:35:00.000Z",
+    "updatedAt": "2025-01-05T12:35:00.000Z"
+  },
+  {
+    "id": "addr_02",
+    "userId": "usr_cust_02",
+    "fullName": "Michael Chang",
+    "phone": "+1 (555) 234-5678",
+    "street": "120 Broadway Ave, Suite 400",
+    "city": "New York",
+    "state": "New York",
+    "pincode": "10005",
+    "isDefault": true,
+    "createdAt": "2025-01-08T14:20:00.000Z",
+    "updatedAt": "2025-01-08T14:20:00.000Z"
+  },
+  {
+    "id": "addr_03",
+    "userId": "usr_cust_03",
+    "fullName": "Emma Watson",
+    "phone": "+1 (555) 345-6789",
+    "street": "55 Ocean Boulevard",
+    "city": "Santa Monica",
+    "state": "California",
+    "pincode": "90401",
+    "isDefault": true,
+    "createdAt": "2025-01-12T09:50:00.000Z",
+    "updatedAt": "2025-01-12T09:50:00.000Z"
+  }
+]
