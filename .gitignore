@@ -39,6 +39,14 @@ Thumbs.db
 *.sln
 *.sw?
 
+# Java & Maven
+target/
+**/target/
+*.class
+*.jar
+*.war
+*.ear
+
 # Temporary / Cache files
 .cache/
 .eslintcache

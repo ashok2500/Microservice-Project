@@ -1,6 +1,9 @@
-# ShopVibe — Full-Stack E-Commerce Web Application (2 Microservices Without Database)
+# ShopVibe — Full-Stack E-Commerce Microservices Platform
 
-A modern, responsive, and robust **E-Commerce Web Application** designed with a **2-Microservice Architecture** powered completely by asynchronous JSON file persistence (no MySQL, no MongoDB, no Firebase required).
+A modern, responsive, and robust **E-Commerce Web Application** designed with a **2-Microservice Architecture**, offering dual backend implementations:
+1. **Spring Boot 3 + Java 17 + MySQL Database** (Enterprise backend with JPA, Spring Security, JWT, MySQL 8)
+2. **Node.js + Express** (Lightweight JSON file persistence backend)
+3. **React 18 + Vite + Tailwind CSS** (Modern responsive frontend)
 
 ---
 
@@ -13,51 +16,67 @@ A modern, responsive, and robust **E-Commerce Web Application** designed with a 
                         │        Port 5173        │
                         └────────────┬────────────┘
                                      │
-                    ┌────────────────┴────────────────┐
-                    │                                 │
-                    ▼                                 ▼
-       ┌─────────────────────────┐       ┌─────────────────────────┐
-       │   User & Order Service  │       │  Product & Admin Service│
-       │    (Node.js / Express)  │◄─────►│   (Node.js / Express)   │
-       │        Port 5001        │       │        Port 5002        │
-       └────────────┬────────────┘       └────────────┬────────────┘
-                    │                                 │
-                    ▼                                 ▼
-             📁 JSON Files                     📁 JSON Files
-             • users.json                      • products.json
-             • addresses.json                  • categories.json
-             • carts.json
-             • orders.json
-             • order-items.json
+                     ┌───────────────┴───────────────┐
+                     │                               │
+                     ▼                               ▼
+        ┌─────────────────────────┐     ┌─────────────────────────┐
+        │   User & Order Service  │     │  Product & Admin Service│
+        │    (Spring Boot / Node) │◄───►│   (Spring Boot / Node)  │
+        │        Port 5001        │     │        Port 5002        │
+        └────────────┬────────────┘     └────────────┬────────────┘
+                     │                               │
+                     ▼                               ▼
+        ┌─────────────────────────────────────────────────────────┐
+        │                     MySQL Database                      │
+        │                      (Port 3306)                        │
+        │  • users, addresses, carts, cart_items, orders, items   │
+        │  • categories, products                                 │
+        └─────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## 🚀 Quick Start Guide
+## 🚀 Quick Start Guide (Spring Boot + MySQL)
 
-### 1. Start User & Order Microservice (Port 5001)
+### Prerequisites
+* **Java 17+** (`java -version`)
+* **Maven 3.9+** (`mvn -version`)
+* **MySQL 8.0+** running on `localhost:3306`
 
+### 1. Setup MySQL Database
+Run the setup and seed scripts located in `database/` using MySQL Workbench, CLI, or phpMyAdmin:
 ```bash
-cd user-order-service
-npm install
-npm run dev
+mysql -u root -p < database/setup.sql
+mysql -u root -p shopvibe_db < database/schema.sql
+mysql -u root -p shopvibe_db < database/seed_data.sql
 ```
-
-* Runs on: `http://localhost:5001`
-* Health check: `http://localhost:5001/health`
+*(Alternatively, Spring Boot Hibernate `ddl-auto=update` and Data Initializers will automatically generate tables and seed initial data on first launch)*.
 
 ---
 
-### 2. Start Product & Admin Microservice (Port 5002)
+### 2. Run Spring Boot Microservices
 
+#### Option A: Build and Run Both from `springboot-backend/`
 ```bash
-cd product-admin-service
-npm install
-npm run dev
+cd springboot-backend
+mvn clean compile
 ```
 
-* Runs on: `http://localhost:5002`
-* Health check: `http://localhost:5002/health`
+#### Start User & Order Microservice (Port 5001):
+```bash
+cd springboot-backend/user-order-service
+mvn spring-boot:run
+```
+* **Base URL**: `http://localhost:5001`
+* **Health Check**: `http://localhost:5001/health`
+
+#### Start Product & Admin Microservice (Port 5002):
+```bash
+cd springboot-backend/product-admin-service
+mvn spring-boot:run
+```
+* **Base URL**: `http://localhost:5002`
+* **Health Check**: `http://localhost:5002/health`
 
 ---
 
@@ -69,13 +88,13 @@ npm install
 npm run dev
 ```
 
-* Runs on: `http://localhost:5173`
+* Open browser at: `http://localhost:5173`
 
 ---
 
 ## 🔑 Demo Login Credentials
 
-The application is pre-seeded with valid accounts and passwords (hashed with bcrypt):
+The application is pre-seeded with valid accounts and passwords (hashed with BCrypt):
 
 | Role | Email | Password | Features |
 | :--- | :--- | :--- | :--- |
@@ -91,41 +110,48 @@ The application is pre-seeded with valid accounts and passwords (hashed with bcr
 
 ```text
 ecommerce-project/
-├── frontend/                     # React + Vite + Tailwind CSS Frontend (Port 5173)
+├── database/                         # MySQL Scripts
+│   ├── setup.sql                     # Database creation
+│   ├── schema.sql                    # Full DDL for all tables
+│   └── seed_data.sql                 # Sample products, categories, users, orders
+│
+├── springboot-backend/               # Spring Boot 3 + MySQL Backend
+│   ├── pom.xml                       # Aggregator root POM
+│   ├── user-order-service/           # User & Order Service (Port 5001)
+│   │   ├── pom.xml
+│   │   └── src/main/
+│   │       ├── java/com/shopvibe/userorder/
+│   │       │   ├── config/           # SecurityConfig, CorsConfig, JwtFilter
+│   │       │   ├── controller/       # Auth, User, Address, Cart, Order, Health
+│   │       │   ├── entity/           # User, Address, Cart, CartItem, Order, OrderItem
+│   │       │   ├── repository/       # JPA Repositories
+│   │       │   ├── service/          # Business logic & Cross-Service Stock Sync
+│   │       │   └── init/             # DataInitializer (Auto-seeds demo users)
+│   │       └── resources/application.properties
+│   │
+│   └── product-admin-service/        # Product & Admin Service (Port 5002)
+│       ├── pom.xml
+│       └── src/main/
+│           ├── java/com/shopvibe/productadmin/
+│           │   ├── config/           # SecurityConfig, CorsConfig, JwtFilter
+│           │   ├── controller/       # Product, Category, Admin, Health
+│           │   ├── entity/           # Product, Category
+│           │   ├── repository/       # JPA Repositories
+│           │   ├── service/          # Search, Filtering, Stock, Dashboard
+│           │   └── init/             # ProductDataInitializer (Auto-seeds catalog)
+│           └── resources/application.properties
+│
+├── frontend/                         # React + Vite + Tailwind CSS (Port 5173)
 │   ├── src/
-│   │   ├── components/           # Navbar, Footer, ProductCard, ProductFilters, Skeletons, Modals
-│   │   ├── context/              # AuthContext, CartContext, WishlistContext, ToastContext
-│   │   ├── pages/                # Home, Products, ProductDetails, Categories, Search, Cart, Checkout, Profile, Orders
-│   │   │   └── admin/            # AdminDashboard, ManageProducts, ProductForm, ManageCategories, ManageOrders
-│   │   ├── services/             # apiClient, authApi, userApi, productApi, cartApi, orderApi, adminApi
-│   │   ├── App.jsx
-│   │   ├── index.css
-│   │   └── main.jsx
-│   ├── .env.example
+│   │   ├── components/               # Navbar, ProductCard, ProductFilters, Modals
+│   │   ├── context/                  # AuthContext, CartContext, WishlistContext
+│   │   ├── pages/                    # Home, Products, Cart, Checkout, Profile, Orders
+│   │   │   └── admin/                # AdminDashboard, ManageProducts, ManageOrders
+│   │   └── services/                 # apiClient, authApi, userApi, productApi, cartApi, orderApi
 │   └── package.json
 │
-├── user-order-service/           # Microservice 1: User & Order Service (Port 5001)
-│   ├── src/
-│   │   ├── controllers/          # authController, userController, addressController, cartController, orderController
-│   │   ├── middleware/           # authMiddleware (JWT), errorHandler
-│   │   ├── routes/               # authRoutes, userRoutes, addressRoutes, cartRoutes, orderRoutes
-│   │   ├── utils/                # jsonStorage (CRUD abstraction), seedData
-│   │   └── server.js
-│   ├── data/                     # users.json, addresses.json, carts.json, orders.json, order-items.json
-│   ├── .env.example
-│   └── package.json
-│
-├── product-admin-service/        # Microservice 2: Product & Admin Service (Port 5002)
-│   ├── src/
-│   │   ├── controllers/          # productController, categoryController, adminController
-│   │   ├── middleware/           # authMiddleware (JWT), errorHandler
-│   │   ├── routes/               # productRoutes, categoryRoutes, adminRoutes
-│   │   ├── utils/                # jsonStorage, seedProducts (32+ seeded items across 7 departments)
-│   │   └── server.js
-│   ├── data/                     # products.json, categories.json
-│   ├── .env.example
-│   └── package.json
-│
+├── user-order-service/               # Node.js User & Order Service (Port 5001 alternative)
+├── product-admin-service/            # Node.js Product & Admin Service (Port 5002 alternative)
 └── README.md
 ```
 
@@ -181,12 +207,3 @@ ecommerce-project/
 * **Admin**:
   * `GET /api/admin/dashboard` — Cross-service statistics (Revenue, Orders, Products, Low Stock Watchlist)
   * `GET /api/admin/products` — Searchable catalog data table
-
----
-
-## 💡 Key Design Highlights
-
-1. **Storage Layer Separation**: The `jsonStorage.js` utility encapsulates all I/O operations and provides standard repository methods (`getAll`, `getById`, `findOne`, `create`, `update`, `delete`), making future migration to MySQL or PostgreSQL seamless.
-2. **Cross-Service Stock Sync**: When an order is placed on `user-order-service` (Port 5001), it securely decreases the inventory on `product-admin-service` (Port 5002) via HTTP REST communication.
-3. **Cart Stock Validation**: The cart dynamically verifies available stock before allowing quantity increases.
-4. **Professional UI/UX**: Built with Tailwind CSS, custom badges, filter sidebars, confetti celebrations, empty states, and step-by-step order tracking suitable for a CSE final year project.
